@@ -1,2 +1,49 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #e4e2dd;
+  }
+}
+
+/* 👉 ADDED: Keyframes for the seated character's swinging legs */
+@keyframes eventoraLegSwingLeft {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+/* 👉 ADDED: Keyframes for the seated character's right leg swing */
+@keyframes eventoraLegSwingRight {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+/* 👉 ADDED: Pivot and animation for the left swinging leg */
+.eventora-seated-leg-left {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: eventoraLegSwingLeft 1.6s ease-in-out infinite;
+}
+
+/* 👉 ADDED: Pivot and animation for the right swinging leg */
+.eventora-seated-leg-right {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: eventoraLegSwingRight 1.6s ease-in-out infinite;
+}

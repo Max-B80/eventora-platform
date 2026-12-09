@@ -5,6 +5,8 @@ export interface EventItem {
   title: string;
   description: string;
   imageUrl: string;
+  // update hover video: 👉 optional video path for hover-to-play preview
+  hoverVideoUrl?: string;
   dateTime: string;
   location: string;
   category: EventCategory;
